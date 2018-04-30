@@ -1,4 +1,4 @@
-Regardless of what type of Aspect you are working with, they all share some common properties.
+Regardless of what type of Aspect you are working with, they all share some common properties inherited from the base Aspect class provided by the (imonroe/crps)[https://github.com/imonroe/crps] package. 
 
 ## Aspect properties
 ```
