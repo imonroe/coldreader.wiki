@@ -1,4 +1,7 @@
 ## Getting started
+AspectTypes are objects which allow you to customize how a particular Aspect behaves. By creating custom AspectTypes, you can extend the utility of Coldreader by making new ways of capturing and displaying information.
+
+An AspectType specifies overrides for an Aspect's core functions.
 
 Custom aspect types are easy and quick to develop.
 
@@ -149,7 +152,42 @@ class DiaryAspect extends Aspect{
     }
 }
 ```
+### Hooks
+You will notice that there are five functions you can override which will allow you to hook into the life cycle of an Aspect. 
 
+- pre_save() fires before the Aspect is saved.
+- post_save() fires after the Aspect is saved.
+- pre_update() fires before the Aspect is updated.
+- post_update() fires after the Aspect is updated.
+- pre_delete() fires before the Aspect is deleted.
+
+### Updating existing Aspects
+After you make changes to an existing Aspect, always use the `update_aspect()` method to save your changes to storage.
+
+### The `aspect_notes` field
+The `aspect_notes` field is used to store metadata about a given Aspect. It is stored as a JSON-encoded array.
+The structure of the `aspect_notes` field is determined by the `notes_schema()` function on the Aspect. The `notes_schema()` function returns a JSON string that specifies what the prototype of that structure should look like.  While it is often more useful to work with the settings as a PHP array, it is stored in the database as JSON information.
+For instance, if you wish to store a key called `number_of_items` with a default value of 5, you might override the `notes_schema` function thusly:
+```php
+public function notes_schema(){
+	$settings = json_decode(parent::notes_schema(), true);
+	$settings['number_of_items'] = '5';
+	return json_encode($settings);
+}
+```
+To access the metadata as a standard PHP array, the easiest way is:
+```php
+$aspect = new MyCustomAspect;
+$settings = $aspect->get_aspect_notes_array();
+```
+In this example, to modify the value of `number_of_items`, you could then do something like:
+```php
+$settings['number_of_items'] = 10;
+$aspect->aspect_notes = json_encode($settings);
+$aspect->update_aspect();
+```
+
+ 
 
 
 
