@@ -152,15 +152,6 @@ class DiaryAspect extends Aspect{
     }
 }
 ```
-### Hooks
-You will notice that there are five functions you can override which will allow you to hook into the life cycle of an Aspect. 
-
-- pre_save() fires before the Aspect is saved.
-- post_save() fires after the Aspect is saved.
-- pre_update() fires before the Aspect is updated.
-- post_update() fires after the Aspect is updated.
-- pre_delete() fires before the Aspect is deleted.
-
 ### Updating existing Aspects
 After you make changes to an existing Aspect, always use the `update_aspect()` method to save your changes to storage.
 
@@ -187,6 +178,14 @@ $aspect->aspect_notes = json_encode($settings);
 $aspect->update_aspect();
 ```
 
+### Hooks
+You will notice that there are five functions you can override which will allow you to hook into the life cycle of an Aspect. 
+
+- pre_save() fires before the Aspect is saved.
+- post_save() fires after the Aspect is saved.
+- pre_update() fires before the Aspect is updated.
+- post_update() fires after the Aspect is updated.
+- pre_delete() fires before the Aspect is deleted.
  
 
 
