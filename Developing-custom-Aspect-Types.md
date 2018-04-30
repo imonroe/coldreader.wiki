@@ -21,11 +21,11 @@ By default, the Artisan command sets everything up for building a new aspect typ
 For the remainder of this tutorial, we're going to pretend we are working on an aspect type called Diary. For the sake of (my) convenience, we'll put it in the ```imonroe``` namespace.  We will use the name ```cr_diary_aspect``` for the name of the package.
 
 In the root directory of your Coldreader installation, run the following:
-```bash
+```
 $ php artisan coldreader:new cr_diary_aspect
 ```
 You will be prompted for some information:
-```bash
+```
 What is the vendor name for this package?:
 >imonroe
 
@@ -54,8 +54,9 @@ Now you're all set. Set up a Github repo and set it as the origin if you like; a
 
 ### Package file structure
 Here's how it's going to look when we get started.
+```
                                                                                                                             ├── CHANGELOG.md                                                                                                                  ├── CODE_OF_CONDUCT.md                                                                                                            ├── composer.json                                                                                                                 ├── CONTRIBUTING.md                                                                                                               ├── ISSUE_TEMPLATE.md                                                                                                             ├── LICENSE.md                                                                                                                    ├── phpunit.xml.dist                                                                                                              ├── PULL_REQUEST_TEMPLATE.md                                                                                                      ├── README.md                                                                                                                     ├── src                                                                                                                           │   ├── CrdiaryaspectAspect.php                                                                                                   │   ├── cr_diary_aspectServiceProvider.php                                                                                        │   └── Http                                                                                                                      │       ├── Controllers                                                                                                           │       │   └── CrdiaryaspectController.php                                                                                       │       └── routes.php                                                                                                            └── tests                                                                                                                             └── CrdiaryaspectTest.php
 
-
+```
 
  
