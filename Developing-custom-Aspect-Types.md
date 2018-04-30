@@ -27,20 +27,22 @@ $ php artisan coldreader:new cr_diary_aspect
 You will be prompted for some information:
 ```
 What is the vendor name for this package?:
->imonroe
+> imonroe
 
 What is the package name for this package?:
->cr_diary_aspect
+> cr_diary_aspect
 
 Give me a short description of the package.:
->A demonstration of how to build a custom Aspect Type for Coldreader
+> A demonstration of how to build a custom Aspect Type for Coldreader
 
 What is your name?
->Ian Monroe
+> Ian Monroe
 
-What is your email address?:                                                                                                      > ian@ianmonroe.com
+What is your email address?:
+> ian@ianmonroe.com
 
-What is your github username?:                                                                                                    > imonroe
+What is your github username?:
+> imonroe
 ```
 At that point, the software will generate all the boilerplate you'll need to get started. It will update your composer.json file, and will add a Service Provider to your config/app.php file.
 This is a great time to initialize a git repo to track our work.
@@ -70,6 +72,87 @@ Here's how it's going to look when we get started.
 └── tests
     └── CrdiaryaspectTest.php   <--- Including tests is awesome.
 ```
+[temporary hack]
+The first thing we are going to want to do change around a few names, since aspect type classnames have to follow a particular pattern.
+We are ultimately going to want to call our new aspect type "Diary", and the pattern is to upper-camel-case the label you wish it to have, and append 'Aspect'.  Thus, when creating an aspect type you want to read as, "My Favorites", you would name the class `MyFavoritesAspect`. Again, for convenience, we'll rename the file to match.
+```
+$ cd src/
+$ mv CrdiaryaspectAspect.php DiaryAspect.php
+```
+Edit the DiaryAspect.php file in your favorite editor.  First thing first, change the name of the class to `DiaryAspect`.
+```php
+namespace imonroe\cr_diary_aspect;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use imonroe\crps\Aspect;
+
+class DiaryAspect extends Aspect{
+
+    function __construct()
+    {
+		parent::__construct();
+	}
+
+    public function notes_schema()
+    {
+		$settings = json_decode(parent::notes_schema(), true);
+		return json_encode($settings);
+	}
+
+    public function create_form($subject_id, $aspect_type_id=null)
+    {
+		return parent::create_form($subject_id, $this->aspect_type);
+	}
+
+    public function edit_form($id)
+    {
+		return parent::edit_form($id);
+	}
+
+    public function display_aspect()
+    {
+        $parent_output = parent::display_aspect();
+        $new_output = '<p>Some markup.</p>';
+		return $output;
+	}
+
+    public function parse()
+    {
+        return parent::parse();
+		//if (empty($this->last_parsed) || strtotime($this->last_parsed) < strtotime('now -1 hour') ){
+			// do something?
+		//}
+		//$this->last_parsed = Carbon::now();
+		//$this->update_aspect();
+    }
+    
+    public function pre_save(Request &$request)
+    {
+        return false;
+    }
+    public function post_save(Request &$request)
+    {
+        return false;
+    }
+    public function pre_update(Request &$request)
+    {
+        return false;
+    }
+    public function post_update(Request &$request)
+    {
+        return false;
+    }
+    public function pre_delete(Request &$request)
+    {
+        return false;
+    }
+
+}
+```
+
+
 
 
  
