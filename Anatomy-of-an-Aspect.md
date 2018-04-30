@@ -13,3 +13,23 @@ $aspect->display_weight <- (int) The relative weight of the aspect, used for sor
 $aspect->last_parsed    <- (datetime) The last time this aspect's `parse()` function ran successfully.
 $aspect->editable       <- (bool) If true, this aspect is editable. If false, it's locked.
 ```
+
+## Aspect methods
+Aspects all have some internal methods that help with casting, collections, and so forth. Many of the core methods are overridden by alternatives on their respective AspectTypes. All of them are overrideable if you need custom functionality.  The most interesting ones are listed here; for a more complete picture, feel free to dig into the [CRPS repos](https://github.com/imonroe/crps), which has all the low-level stuff in it.
+```
+$aspect->notes_schema(): JSON
+$aspect->get_aspect_notes_array(): Array
+$aspect->update_aspect(): void
+$aspect->aspect_type(): AspectType
+$aspect->notes_fields(): HTML markup
+$aspect->create_form($subject_id, $aspect_type_id=null): HTML markup
+$aspect->edit_form($id): HTML markup  [TODO: why pass in a parameter?]
+$aspect->subject_id(): int
+$aspect->display_aspect(): HTML markup
+$aspect->parse(): void
+$aspect->pre_save(Request $request): void
+$aspect->post_save(Request $request): void
+$aspect->pre_update(Request $request): void
+$aspect->post_update(Request $request): void
+$aspect->pre_delete(Request $request): void
+```
