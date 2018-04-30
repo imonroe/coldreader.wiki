@@ -152,6 +152,15 @@ class DiaryAspect extends Aspect{
     }
 }
 ```
+### The `create_form()` method
+This method determines what sort of form the user is presented with when creating a new Aspect of our custom AspectType.
+
+### The `edit_form()` method
+This method determines the form presented to the user when they edit an Aspect of our custom AspectType.
+
+### The `display_aspect()` method
+This method controls how our Aspect is displayed in the context of a Subject. 
+
 ### Updating existing Aspects
 After you make changes to an existing Aspect, always use the `update_aspect()` method to save your changes to storage.
 
