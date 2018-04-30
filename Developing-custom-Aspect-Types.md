@@ -55,25 +55,21 @@ Now you're all set. Set up a Github repo and set it as the origin if you like; a
 ### Package file structure
 Here's how it's going to look when we get started.
 ```
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── composer.json
-├── CONTRIBUTING.md
-├── ISSUE_TEMPLATE.md
-├── LICENSE.md
-├── phpunit.xml.dist
-├── PULL_REQUEST_TEMPLATE.md
-├── README.md
+├── resources
+│   ├── assets     
+│   │   ├── css
+│   │   └── js   <--- if you use Vue.JS components, this is a good place to put them.
+│   └── views   <--- if you'll be using any views, here's where to put 'em. Standard Laravel Blade templates.
 ├── src
-│   ├── CrdiaryaspectAspect.php
-│   ├── cr_diary_aspectServiceProvider.php
+│   ├── CrdiaryaspectAspect.php   <--- Where the action happens.
+│   ├── cr_diary_aspectServiceProvider.php   <--- Service Provider.
 │   └── Http
 │       ├── Controllers
-│       │   └── CrdiaryaspectController.php
-│       └── routes.php
-├── tests
-│   └── CrdiaryaspectTest.php
-└── tree.txt
+│       │   └── CrdiaryaspectController.php   <--- Controller.
+│       └── routes.php   <--- If you need custom routes, register them here.
+└── tests
+    └── CrdiaryaspectTest.php   <--- Including tests is awesome.
 ```
+
 
  
