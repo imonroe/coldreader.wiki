@@ -196,6 +196,75 @@ You will notice that there are five functions you can override which will allow 
 - post_update() fires after the Aspect is updated.
 - pre_delete() fires before the Aspect is deleted.
  
+These work exactly as you would expect, and will fire at the obvious times.
+
+## The `Diary` Aspect Type
+
+We envision an Aspect Type which will keep a running log, journal, or diary. The user will be able to append new text to the end of the document, and will be able to review previous entries, but older entries will be locked from editing. The Diary will be displayed with the newest entry first, and will display entries from newest to oldest.
+
+One way of building out this structure is to make a JSON-encoded array that is stored in the aspect_data field.  We will need a simple interface to allow us to create and edit new entries. The `create_form` method allows us to build the form we will need to create a new Aspect of this type, and the `edit_form` will be used to add new entries to the Diary.  We also need a `display_aspect` method which will allow us to get quick access to our create form, and a way of displaying past entries as well.
+
+We'll use a structure like this to store our data for a single entry:
+```javascript
+{
+    'entry_date': '<some timestamp>',
+    'entry_md': '<entry text>'
+}
+```
+We know only one user will be using Aspects of this type at a time, so we can rely on the timestamp as a key.
+We will store the entire Diary aspect as an array of these single entries.  We will store the text plain, but we will decode it as Markdown when we display it; that keeps it simple and intuitive.
+
+So first, we will build the form we will use to enter a new Diary entry.  Modify the `create_form()` function so that it looks like:
+```php
+    public function create_form($subject_id, $aspect_type_id=null)
+    {
+        $form = \BootForm::horizontal(['url' => '/aspect/create', 'method' => 'post', 'files' => false]);
+        $form .= \BootForm::hidden('subject_id', $subject_id);
+        $form .= \BootForm::hidden('aspect_type', $aspect_type_id);
+        $form .= \BootForm::text('title', 'Diary Title');
+        $form .= $this->notes_fields();
+        $form .= \BootForm::submit('Submit', ['class' => 'btn btn-primary']);
+        $form .= \BootForm::close();
+        return $form;
+    }
+```
+A few interesting things to note here. First of all, you'll note that we are building our form using the [BootForm library](https://github.com/dwightwatson/bootstrap-form). This convenient library lets us construct Bootstrap 3-compatible forms without having to do all the markup ourselves.  All the functionality of that library is available for you to use in constructing forms quickly (see the [documentation](https://github.com/dwightwatson/bootstrap-form#usage) for details). However, you need not use it; you may construct any kind of form with any kind of markup you wish.  Just return the markup as a string from the `create_form` method, and it will show up correctly. One particularly handy thing is that you may construct your forms as single-file Vue.JS components as well. Just make sure you have correctly registered the components you wish to use. See the section on Vue.JS integration for more information (coming soon.)
+
+As you can see from the code, all we are really doing here is assigning a title to this aspect. Each Aspect Type may be attached to a given subject an arbitrary number of times, so we'll want a title to remember which one is which.
+
+Another interesting feature here is the line: `$form .= $this->notes_fields();`
+The `aspect_notes` field (discussed above) may contain an array of metadata we wish to store with the Aspect. In that case, the `notes_fields()` function will output (Bootstrap 3-formatted) form fields which correspond to the entries in that array. It takes care of the markup, and ensures the metadata fields will get stored properly in the database when they're submitted.
+
+You will notice that this form saves no information about the `aspect_data` field; we are going to structure that manually as JSON data, so we will leave it empty for now.
+
+Now we will need a way to create new entries for the Diary.  This is also a good time to delete out the hooks at the bottom of the class, so let's do that now.
+
+Delete the `pre_save`, `post_save`, `pre_update`, `post_update`, and `pre_delete` functions, and then create a new function:
+```php
+    public function new_entry_form()
+    {
+        $form = \BootForm::horizontal(['url' => '/aspect/'.$this->id.'/edit', 'method' => 'post']);
+        $form .= \BootForm::hidden('aspect_id', $this->id);
+        $form .= \BootForm::hidden('aspect_type', $this->aspect_type()->id);
+        $form .= \BootForm::textarea('aspect_data', 'New Diary Entry', $aspect->aspect_data);
+        $form .= $this->notes_fields();
+        $form .= \BootForm::submit('Submit', ['class' => 'btn btn-primary']);
+        $form .= \BootForm::close();
+        return $form;
+    }
+```
+Now, modify the `display_aspect` function like so:
+```php
+    public function display_aspect()
+    {
+        $output = $this->new_entry_form();
+	return $output;
+    }
+```
+We may adjust this again later, perhaps to display the last entry, for instance. For now, this will do.
+
+
+
 
 
 
