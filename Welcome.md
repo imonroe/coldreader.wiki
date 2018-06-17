@@ -56,4 +56,8 @@ $ composer update
 ```
 
 ### Configuration
+#### Storage
+By default, Coldreader will attempt to symlink the `/storage` directory to `/public/storage`. On Homestead/Vagrant virtual machines in a Windows environment, this can throw a 'protocol error' with the simlinking process during installation. To get around this limitation on Windows, make sure you start your virtual machine as an Administrator. 
+
+Coldreader includes the [Flysystem package](https://github.com/thephpleague/flysystem) from the PHP League. That means you can use any additional storage systems you wish (e.g., Amazon S3, Google Drive, Dropbox, SSH, etc.) Consult the [Laravel documentation for more information on configuring remote filesystems.](https://laravel.com/docs/5.6/filesystem#introduction) 
 
