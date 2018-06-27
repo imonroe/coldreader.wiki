@@ -23,7 +23,7 @@ $aspect->update_aspect(): void
 $aspect->aspect_type(): AspectType
 $aspect->notes_fields(): HTML markup
 $aspect->create_form($subject_id, $aspect_type_id=null): HTML markup
-$aspect->edit_form($id): HTML markup  [TODO: why pass in a parameter?]
+$aspect->edit_form(): HTML markup
 $aspect->subject_id(): int
 $aspect->display_aspect(): HTML markup
 $aspect->parse(): void
